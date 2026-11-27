@@ -9,15 +9,16 @@ The project's automatic builds make three downloads:
 | System | Download | Tried? |
 |---|---|---|
 | Linux, 64-bit PC (x86_64) | a `.tar.gz` archive with `rustxmalab`, `xma` and a menu entry | yes, on the developer's machine |
-| Windows, 64-bit PC | a `.zip` with `rustxmalab.exe` and `xma.exe` | **not yet tried** |
-| macOS, Apple Silicon (M1 and later), macOS 11 or later | a `.tar.gz` with `rustxmalab` and `xma` | **not yet tried** |
+| Windows, 64-bit PC | a setup program (`...-windows-setup.exe`), or a `.zip` with `rustxmalab.exe` and `xma.exe` | **not yet tried** |
+| macOS, Apple Silicon (M1 and later), macOS 11 or later | a disk image (`.dmg`) with the RustXMALab app, or a `.tar.gz` with `rustxmalab` and `xma` | **not yet tried** |
 
 Nothing has been run on Windows or macOS so far, so treat those two as untested. If you try one, please say how it went (see [Reporting Faults](Reporting-Faults)). You can also build the program yourself: see [Building from Source](Building-from-Source).
 
-Nothing needs to be installed beside the program: unpack the download anywhere and run it from there. Three things to know:
+Nothing else needs to be installed for the program to run. Things to know:
 
 - **Linux** needs a C library (glibc) at least as new as that of the machine the program was built on (check yours with `ldd --version`), and the usual desktop libraries for the window and the graphics card, which every Linux desktop has. If the program does not start on an older system, building it yourself on that system avoids the problem.
-- **macOS** blocks programs that are not signed, and these are not yet. After unpacking, open Terminal in the unpacked folder and run `xattr -d com.apple.quarantine rustxmalab xma` once; the programs then start normally.
+- **Windows**: run the setup program. It installs RustXMALab for your user only (no administrator rights needed) and adds it to the Start menu. It is not yet signed, so Windows may show "Windows protected your PC": click **More info**, then **Run anyway**. The `.zip` holds the same programs for running without installing.
+- **macOS**: open the `.dmg` and drag RustXMALab into Applications. The app is not yet signed by Apple, so macOS refuses it the first time: open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** beside RustXMALab. It opens normally after that. The command-line program `xma` is inside the app, at `RustXMALab.app/Contents/MacOS/xma`.
 - **Videos.** Uncompressed and MJPEG AVI files, Phantom `.cine` files and image sequences (TIFF, PNG, JPEG, BMP) are read by the program itself. Other videos (for example H.264 or HEVC in `.mp4`, `.mov` or `.avi`) are read through FFmpeg: install the `ffmpeg` and `ffprobe` programs with your system's package manager, or put them next to `rustxmalab`. FFmpeg is not part of the download.
 
 ### A menu entry on Linux
