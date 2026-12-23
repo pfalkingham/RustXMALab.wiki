@@ -29,7 +29,7 @@ A new dataset with X-ray cameras opens in the **Undistortion** workspace, which 
 - **Holes cut off at the edge of the image.** Partial holes near the round edge of the intensifier give wrong positions. Click **remove outlier at border**. It asks for two distances in pixels: **Threshold (Border)** from the image edge (default 10) and **Threshold (Circle)** from the edge of the bright circle (default 25). Holes nearer than these become outliers. Unlike XMALab 3, outliers you set by hand stay outliers. Then click **recompute undistortion**.
 - **Single bad points.** Choose **toggle outlier**, show grid points or reference points under **points**, and click a point to switch it between used and not used. Then click **recompute undistortion**.
 
-If you leave the workspace or save while changes are waiting, RustXMALab asks whether to recompute first. **Automatically update data when changes are pending without asking** in **View › Settings**, **General**, skips this question.
+If you leave the workspace or save while changes are waiting, RustXMALab asks whether to recompute first. **Yes** recomputes the undistortion, calibrates the cameras again and marks the trials for recomputation. **Automatically update data when changes are pending without asking** in **View › Settings**, **General**, skips this question.
 
 ## What to look at
 
@@ -38,6 +38,6 @@ Under **visualization**, **image** offers the distorted and undistorted grid and
 ## Differences from XMALab 3
 
 - A grid turned about 30 degrees, or with a hole missing next to the centre hole, is oriented correctly. XMALab 3 can be 5 to 15 degrees off there, which bends the correction. Other grids give the same result as in XMALab 3.
-- **File › Undistort sequence** writes undistorted copies of image folders or videos using a camera's grid, if you need them for another program (see [Export for Other Programs](Export-for-Other-Programs)).
+- **File › Undistort sequence** writes undistorted copies of image folders or videos using a camera's grid, if you need them for another program (see [Export for Other Programs](Export-for-Other-Programs)). If files would be replaced, RustXMALab says how many and asks first.
 
 Next: [Calibration with a Calibration Object](Calibration-with-a-Calibration-Object).

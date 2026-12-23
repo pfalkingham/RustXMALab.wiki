@@ -15,7 +15,7 @@ A virtual point can also come from a file of its positions at every frame, inste
 5. Choose the CT coordinate file of the point in this body's frame. The program reads the second line as `x,y,z`.
 6. The program asks whether to animate the point with a rigid body.
    - **Yes**: choose the driver from the list (**Choose Rigid Body**). Then say whether you have different CT coordinates for the point in the driver's frame (for example from a scan of disarticulated bones, or two scans). **Yes** asks for that second file; **No** uses the first file for both.
-   - **No**: choose a file of the point's tracked positions: a header line, then one line per frame with `x,y,z`, or `NaN,NaN,NaN` for a frame where it is missing.
+   - **No**: choose a file of the point's tracked positions: a header line, then one line per frame with `x,y,z`, or `NaN,NaN,NaN` (or `NA`, or empty cells) for a frame where it is missing. The file can have no other columns, such as a frame number.
 7. The point's name appears in the box. The body's transformations, and filtered transformations, are computed again at once.
 
 Cancel at any step adds nothing. **Delete all virtual points** removes every virtual point of the body, without asking; **Edit › Undo** brings them back.

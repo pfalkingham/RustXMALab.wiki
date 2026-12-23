@@ -6,13 +6,15 @@ The ordinary tracking (see [Tracking Points](Tracking-Points)) follows a marker 
 
 Multi-camera tracking follows each marker in 3D. At every frame it looks at several candidate dots in each camera and accepts a point only where the cameras agree with each other and with where the marker was heading. A doubtful point is left empty rather than guessed. A marker that is lost is looked for again at later frames, and picked up when it is found.
 
+Points you set by hand are never moved, and they count for the other markers. Another marker is not put on a dot where you set one, unless the two markers touch in that camera. For this your point must lie close to the middle of the dot, within 1.5 pixels; a point placed towards the end of a long marker, or without detection, may not keep its dot. A marker you set in two cameras can also help to find a lost marker beside it. The nearer your points are to the middle of the dots, the more they help.
+
 It needs a calibrated project with **two or more cameras**, at least two of them shown (not hidden with the camera cog), and a trial with markers.
 
 ## How to use it
 
 1. Place every marker in every camera at a frame where the markers stand clear of each other (see [Create or Import Points](Create-or-Import-Points)). For a marker that moves fast, set its point at two neighbouring frames, so the run knows its speed.
-2. On the Marker tracking page of the Toolbox, tick **Enable multi-camera tracking**. The line "Follows each marker in all cameras together", the four option boxes and two groups of buttons appear:
-   - **multi-camera selected**: the markers selected in the Points window;
+2. On the Marker tracking page of the Toolbox, tick **Enable multi-camera tracking**. The line "Follows each marker in all cameras together", the option boxes and two groups of buttons appear:
+   - **multi-camera selected**: the markers selected in the Points window. The others are left as they are; of them only the points you set by hand count;
    - **multi-camera all**: every marker of the trial.
 
    Each group has the same four buttons as the other groups: one frame back, one frame on, run backward, run forward.
@@ -22,15 +24,15 @@ It needs a calibrated project with **two or more cameras**, at least two of them
 
 ![The multi-camera part of the Toolbox page](images/toolbox-multi-camera.png)
 
-*"Enable multi-camera tracking" ticked: its four option boxes and the groups "multi-camera selected" and "multi-camera all".*
+*"Enable multi-camera tracking" ticked: its option boxes and the groups "multi-camera selected" and "multi-camera all".*
 
 If the box cannot be ticked, its hover text ends with a sentence saying what is missing (for example, fewer than two calibrated cameras shown). The keys 1 and 2 always use the ordinary tracking; multi-camera tracking is started from its buttons only.
 
-The whole run is one undo step (**Edit › Undo**). While it runs, the four boxes and the other tracking buttons are disabled and clicks in the views place nothing.
+The whole run is one undo step (**Edit › Undo**). While it runs, the option boxes and the other tracking buttons are disabled and clicks in the views place nothing.
 
-## The four options
+## The options
 
-All four start ticked each time RustXMALab starts. They are not saved with the project or in your settings: if you untick one, it is ticked again at the next start.
+All six start ticked each time RustXMALab starts. They are not saved with the project or in your settings: if you untick one, it is ticked again at the next start.
 
 **Separate touching dots.** Where a marker's dot touches another dark dot (a bead passing in front of or behind it) and detection sees one joined shape, the two are fitted as two round dots and the point goes on the marker's own dot, not on the middle of the joined shape. It is made for round beads, and for one continuous run: tracking one frame at a time gets nothing from it. Untick it for faster runs, or if points on markers that are not round are pulled off their centres. Dots closer than about 3 pixels are not told apart.
 
@@ -41,6 +43,10 @@ All four start ticked each time RustXMALab starts. They are not saved with the p
 These two find many more lost markers again, and they also add wrong points (see the figures below). Untick both for fewer wrong points and more gaps.
 
 **Remove old points on another marker's dot.** A multi-camera run leaves points already in the project alone where it finds nothing itself. Ticked: such an old point is removed where it lies on the dot the run gave to another marker (unless the two markers are touching there). Unticked: it is kept. Ticked clears out old points that had slid onto a neighbour; untick it if two markers really share one dot in a camera and good points are being removed.
+
+**Follow the whole body's movement.** When most of the markers in a camera jump by the same amount from one frame to the next (the animal starts to move, or changes speed), every marker's search in that camera follows that jump, so they are not all lost together. Untick it to have each marker looked for on its own.
+
+**Follow markers through joined shapes.** Where a marker's shadow runs into another marker's and the two do not look like two round dots (two pins crossing into a V, for example), detection finds only the middle of the joined shape, which is neither marker. Ticked: the marker's position there is taken from where its own picture fits best, and kept only if another camera agrees. Such points are less exact than ordinary ones. Where the other camera cannot tell the two markers apart either (their epipolar lines nearly coincide), the run cannot: look through that stretch yourself. Untick it to leave such frames empty.
 
 ## What the Console says
 
@@ -56,7 +62,7 @@ At the end of a run the **Console** panel gets a line such as the one below. The
 - **Gaps.** Where a marker is hidden in one camera, or crosses another marker, the run leaves that camera empty rather than guess. Fill the gaps by hand, by tracking from a point you set, or by [interpolation](Untrackable-Markers-and-Interpolation).
 - **Wrong points are rare, and come in one place**: where a marker is found again beside another marker's dot. Within a few frames it can slide onto that neighbour's dot. After a run, look at each marker where it reappears after a gap, and check the reprojection error in the Plot as after any tracking (see [Correcting Tracking Errors](Correcting-Tracking-Errors)).
 - **Points inside a crossing** of two beads may be placed but not centred. Look those frames over.
-- **Points already in the project.** A run keeps earlier points it cannot confirm, unless they contradict its own (the two cameras disagree by more than 3 pixels, or another marker holds that dot). A kept point is not a checked point: it is whatever was there before.
+- **Points already in the project.** A run keeps earlier points it cannot confirm, unless they contradict its own (the two cameras disagree by more than 3 pixels, or the run gave that dot to another marker). A kept point is not a checked point: it is whatever was there before. A wrong older point also stays when it lies on a dot where you have set another marker by hand: delete it yourself.
 - **Your own points are not changed.** A start point need not be at the bead's centre; the run works from the detected centre and the points it writes are centred, while your point stays where you put it.
 - **Step through doubtful stretches in one run.** Tracking one frame at a time, or stopping and starting again, starts from whatever the frame holds, including a wrong older point. Where earlier tracking of a marker is wrong, delete those points first or track through in one run.
 - Start from a frame where the markers stand clear. A marker touching something dark at the start frame can be followed a few pixels off its centre while the two stay joined.

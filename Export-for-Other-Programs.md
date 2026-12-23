@@ -3,9 +3,9 @@ Some programs, such as DeepLabCut or your own scripts, want each camera's images
 ## Switch it on
 
 1. Open **View › Settings** and the **General** page.
-2. Tick **Enable Option ' Export all for external (requires restart of RustXMALab)**.
+2. Tick **Show File › Export › All Trials for External**.
 
-The entry **All Trials for External** appears in **File › Export** at once; despite the label, RustXMALab does not need a restart (XMALab 3 does).
+The entry **All Trials for External** appears in **File › Export** at once; RustXMALab does not need a restart (XMALab 3 does).
 
 ## Export
 

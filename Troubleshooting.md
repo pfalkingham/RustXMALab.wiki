@@ -20,16 +20,43 @@ The simplest cure is to keep the videos in the project's folder or a folder insi
 
 Uncompressed and MJPEG AVI files, `.cine` files and image sequences are read by RustXMALab itself. Other videos, such as H.264 or HEVC in `.mp4`, `.mov` or `.avi`, need the programs `ffmpeg` and `ffprobe` from FFmpeg. Install FFmpeg with your system's package manager, or put the two programs in the same folder as `rustxmalab`. RustXMALab looks for them in the environment variables `XMALAB_FFMPEG` and `XMALAB_FFPROBE`, then next to `rustxmalab`, then on your PATH.
 
+## The points are a frame off, or the image does not belong to the frame
+
+Version 0.1.0 could show a neighbouring frame in some kinds of video. It happened after a jump: when you chose a frame, stepped back a long way, or opened a trial that starts above frame 1. The frames after the jump stayed off by the same amount until the next jump. Tracking used the same frames as the view, so the points looked right on the image but belong to a frame 1 to 3 away (near the start of some AVI files up to about 40). Two cameras could be off by different amounts, which also moves the 3D points.
+
+To find out what a video is, run this in a terminal:
+
+`ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,has_b_frames,time_base,avg_frame_rate -show_entries format=format_name video.avi`
+
+| `format_name` | Affected in 0.1.0 | Not affected |
+|---|---|---|
+| `avi`, `codec_name` `mjpeg` | | all |
+| `avi`, `codec_name` `rawvideo` with `pix_fmt` `gray`, `pal8`, `bgr24` or `bgra` | | all |
+| `avi`, everything else | `has_b_frames` 1 or more: all. `has_b_frames` 0: at 24, 29.97, 30, 60, 120, 240, 300 or 600 frames per second | `has_b_frames` 0 at 25, 50, 100, 125, 200, 250, 400, 500 or 1000 frames per second |
+| `mpeg` (`.mpg`, `.vob`) | all | |
+| `mov,mp4,...` | `time_base` is one frame (1/30 at 30 frames per second) | any finer `time_base`, which is usual |
+| `matroska,webm` | above 1000 frames per second | 1000 and slower |
+| `mpegts` | | all |
+| `asf` (WMV) | | all |
+
+`avg_frame_rate` is the frame rate. Other frame rates of AVI files were not tried: treat them as affected. The file's name does not decide: some programs call an MP4 file `.avi`. `.cine` files and image sequences were never affected.
+
+If you tracked in an affected video, open the trial in a newer version and go through it: compare the points with the image at several frames, above all where you had jumped or started in the middle. Where they are off, track again. When you report it, tell us which program made the file.
+
+**Some frames cannot be read.** A frame that is damaged in the file shows no image; the Console says so. In AVI and `.mpg` files with B-frames a few frames around it are missing as well, because it cannot be told which image belongs to which frame. The frames after them keep their numbers. One exception: in `.mpg`, `.ts` and `.mkv` files damage can remove a frame from the file's own list, and then the later frames count one or more less, and no message says so.
+
 ## The program stopped while I had unsaved work
 
 While a project has unsaved changes, RustXMALab saves a recovery copy every 5 minutes next to the project, as `<name>.recovery.xma` (`pig.xma` gives `pig.recovery.xma`). A project that was never saved uses `untitled.recovery.xma` in the settings folder (see [Settings](Settings)).
 
-The next time you open the project, if its recovery copy is newer, RustXMALab asks which to open:
+The next time you open the project, RustXMALab lists its recovery copies, with their times, and asks which to open:
 
-- **Open recovered version** opens the copy under the project's own name, with its changes marked as unsaved until you save.
-- **Open saved version** opens the project as last saved and deletes the recovery copy.
+- **Open recovered version** opens the copy under the project's own name, with its changes marked as unsaved until you save. If you then choose **Don't Save**, the copy is deleted.
+- **Open saved version** opens the project as last saved and keeps the copies as `<name>.recovery.old.xma`, `<name>.recovery.old-2.xma` and so on, until you delete them.
 
-The recovery copy is an ordinary project file, so you can also open it directly. It is removed when you save, when you close the project without unsaved changes, and when you choose **Don't Save**. The interval is set by **Autosave a recovery copy of a changed dataset every** in [Settings](Settings), General page; 0 switches it off.
+The copies of projects never saved are offered when you start the program without a project.
+
+The recovery copy is an ordinary project file, so you can also open it directly; **Save** then asks for another name. It is removed when you save, when you close the project without unsaved changes, and when you choose **Don't Save**, except after a save that had to leave files out. The interval is set by **Autosave a recovery copy of a changed dataset every** in [Settings](Settings), General page; 0 switches it off.
 
 A save that fails (a full disk, a folder you may not write to) leaves the previous project file as it was and says so.
 

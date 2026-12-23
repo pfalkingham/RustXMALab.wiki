@@ -57,7 +57,7 @@ Most panels belong to Marker tracking and appear only there. The Toolbox and Poi
 
 - **Toolbox**: the buttons of the current workspace (all workspaces).
 - **Points**: the markers and rigid bodies of the project, with a cog per marker for its settings; right-click a marker to change its description and for more actions. **Show marker status** adds a coloured box per camera ([Marker Status](Marker-Status), [Create or Import Points](Create-or-Import-Points)).
-- **Display Options**: what is drawn over the images: **Marker cross**, **Marker Ids**, **Epipolar line**, **Rigid body constellations**, **Meshmodels**, **Use filtered transformations**, **Hide all**, and **filter images**, a filter for viewing only.
+- **Display Options**: what is drawn over the images: **Marker cross**, **Marker Ids**, **Epipolar line**, **Rigid body constellations**, **Meshmodels**, **Use filtered transformations**, **Hide all**, and **filter images**, a filter for viewing only, with **Strength** under it: how much of the filter the views show, from the images as recorded (0 %) to the filter as set (100 %). The box scrolls when its panel is too low to show every control.
 - **Detailed View**: an enlarged view of each camera around the active marker. A click there places the point exactly where you click, without snapping to a detected marker. It has its own scale and bias.
 - **Plot**: plots of 2D and 3D positions, distances, reprojection errors and rigid-body movements ([Plot Window](Plot-Window)).
 - **Events**: named ranges of frames, such as a foot touching the ground ([Events](Events)).

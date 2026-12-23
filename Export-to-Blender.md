@@ -22,7 +22,7 @@ A `.blend` file can only be written by Blender itself. If Blender is installed, 
 **Trial** makes a scene for one trial:
 
 - **Undistorted trial images**, **from frame**, **to frame**: the pictures of those frames as an image sequence on each camera's plane. The scene's frame range and frame rate are the trial's.
-- **Rigid bodies**: each rigid body as an object that moves with the body's transformation at every frame. At a frame where the body has no pose the object is hidden; nothing is invented in between.
+- **Rigid bodies**: each rigid body as an object that moves with the body's transformation at every frame. At a frame where the body has no pose the object and its bone mesh are hidden; nothing is invented in between.
 - **Filtered transformations and 3D points**: use the filtered data, as the other exports offer it. It is greyed out, with the reason, where the trial has no recording speed or cutoff frequency.
 - **Bone meshes**: each body's mesh file attached to its body (this ticks **Rigid bodies**). A mesh that cannot be read is left out and the Console says why.
 - **3D points**: each marker as a small object at its 3D position, hidden at frames where it has none.
@@ -41,7 +41,9 @@ Running the script again in the same Blender file replaces what it made before.
 
 Each camera is a Blender camera named `Camera1`, `Camera2`, …, with its picture on a plane in front of it (`Camera1_plane`). The camera has the lens and principal point of the X-ray camera, so looking through it (numpad 0) shows the X-ray image with the bones and points lying where they belong. The scene has one render size; each camera carries its own in its custom properties, and the script's `use_camera("Camera2")` sets the scene to that camera's.
 
-The plane can be moved nearer or further without spoiling the view: change its custom property **distance**.
+The cameras are locked (location, rotation and scale), as the XROMM Blender tools lock them: the calibration fixes them. The locks stop the move, rotate and scale tools; a value typed into the camera's fields in the sidebar (N) still moves it, so leave those alone.
+
+A plane can only be moved toward or away from its camera. Select it and press **G**, then **Z** twice (the plane's own axis, which points back at the camera), and move the mouse or type a distance: a positive number brings it nearer the camera, a negative one takes it further away. It stays on the camera's line of view whatever you do, stops just in front of the camera, and grows or shrinks so that it keeps filling the view. It cannot be rotated or stretched. Its custom property **SID** shows its distance from the camera.
 
 Positions are in the units of your calibration object, unchanged. Rigid bodies and points are in the collections **Rigid bodies** and **Points**.
 

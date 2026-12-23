@@ -10,7 +10,7 @@ Each camera needs either a folder of images (`.png`, `.tif`, `.bmp`, `.jpg`, `.j
 
 1. Choose **Marker tracking** in the **Workspace** list at the top of the window.
 2. Open the dialog in one of three ways: the **Add Trial** button that the Toolbox shows while the dataset has no trial, the **+** beside the **Trial** list in the bar at the top, or the **Add trial** button in the middle of the window while the dataset has no trial.
-3. The dialog **Select videopaths for new trial** opens. Under **Name**, keep the name offered ("Trial 1", "Trial 2", ...) or type your own.
+3. The dialog **Select videopaths for new trial** opens. Under **Name**, keep the name offered ("Trial 1", "Trial 2", ...) or type your own. Two trials cannot have the same name, and "Default" is kept for the Default trial.
 4. Under **Videopaths** there is one box per camera, named after the camera. In each box, either:
    - press the folder button (**Load Directory**) and choose the folder that holds that camera's images. All images of the folder are taken, in natural order (`frame2` before `frame10`); or
    - press the film button and choose the video file (or pick several image files yourself).
@@ -53,6 +53,7 @@ Every change made here is one undo step (**Edit › Undo**), and nothing is writ
 ## Good to know
 
 - A dataset can hold many trials. The **Trial** list in the top bar switches between them.
+- A trial imported from another dataset (**File › Import**) gets a free name, such as "Trial 1 (2)", when this dataset already has a trial of that name.
 - **Add Default Trial** in the same dialog makes a "Default" trial that holds no images: a template of markers and rigid bodies that other trials can be linked to (the **from default** box and **Apply to trials** button in the Points window).
 - When a trial's images have moved, RustXMALab searches the project's folder and its subfolders for them, as XMALab does, and asks for the folder if it still cannot find them.
 - Hiding a camera with the camera cog at the top right means its images are not loaded while it is hidden, so stepping and playing are faster.

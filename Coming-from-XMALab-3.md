@@ -12,13 +12,15 @@ This page is for people who already use XMALab 3. It says what happens to your p
 
 On unfiltered data from an existing, tracked project, the numbers are XMALab's. The differences below are corrections of faults or deliberate improvements, and each matters only in the situation it names.
 
-**The filter cutoff.** XMALab's Butterworth filter runs forwards and then backwards, and each pass is designed at the cutoff you enter, so the filter as applied really cuts off about 10% lower than the number entered (27.1 Hz for an entered 30 Hz at 250 frames per second). In RustXMALab **the cutoff you enter is the real (-3 dB) cutoff of the two-pass filter**. For the same number it smooths a little less, and every filtered 3D point, filtered rigid-body transformation, plot and export differs slightly. To repeat a cutoff from work done in XMALab, enter the equivalent value below, or use `xma` with `--xmalab3-compat`. At 250 frames per second:
+**The filter cutoff.** XMALab's Butterworth filter runs forwards and then backwards, and each pass is designed at the cutoff you enter, so the filter as applied really cuts off about 10% lower than the number entered (27.1 Hz for an entered 30 Hz at 250 frames per second). In RustXMALab **the cutoff you enter is the real (-3 dB) cutoff of the two-pass filter**. For the same number it smooths a little less, and every filtered 3D point, filtered rigid-body transformation, plot and export differs slightly. To repeat a cutoff from work done in XMALab, enter the equivalent value below (body transformations then still differ slightly, see the next paragraph), or use `xma` with `--xmalab3-compat`. At 250 frames per second:
 
 | Cutoff entered in XMALab (Hz) | 5 | 10 | 20 | 25 | 30 | 50 |
 |---|---|---|---|---|---|---|
 | Same filter in RustXMALab (Hz) | 4.48 | 8.97 | 17.99 | 22.54 | 27.12 | 45.91 |
 
 The formula is on the [Filtering](Filtering) page. When you report a cutoff from RustXMALab, say that it is the -3 dB cutoff of the zero-lag (two-pass) filter.
+
+**Filtering a bone that turns right round.** XMALab smooths a body's rotation as three numbers that jump when the body has turned a full 360 degrees from its reference position, so its filtered transformations can be up to 180 degrees wrong there. RustXMALab smooths the rotation as a quaternion, which has no such jump, and the position at the body's centre. For every other body the filtered transformations differ slightly from XMALab's, more for a fast movement at a low cutoff. Unfiltered transformations are the same.
 
 **Images deeper than 8 bits.** XMALab cuts every image down to 8 bits (256 grey levels) before looking for markers. RustXMALab detects, tracks and refines markers at the image's own depth (10, 12, 14 or 16 bits); thresholds are still given on the 0 to 255 scale. On made-up images this finds faint markers and copes with noise better. The corner detection method is worse at full depth on an unevenly lit background. Ordinary 8-bit images give the same results as in XMALab. This has not yet been tried on a real deep dataset.
 

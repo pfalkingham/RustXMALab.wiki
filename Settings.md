@@ -21,10 +21,12 @@ Below, these settings are marked *(project)*. All others are kept on this comput
 - **Confirmation required to quit RustXMALab**: ask before the program closes.
 - **Use custom workspace to save data imported from XMA Portal**, with **Workspace path** and its **...** button: where trials downloaded from the XMA Portal are unpacked (see [Data from the XMA Portal](Data-from-the-XMA-Portal)).
 - **Number of frames to advance when '5' or '6' is clicked** (10 at first).
-- **Enable Option ' Export all for external (requires restart of RustXMALab)**: shows **File › Export › All Trials for External** (see [Export for Other Programs](Export-for-Other-Programs)). Unlike XMALab, RustXMALab shows the menu item at once; no restart is needed.
+- **Show File › Export › All Trials for External**: shows that menu item (see [Export for Other Programs](Export-for-Other-Programs)), at once. XMALab calls this box "Enable Option ' Export all for external (requires restart of XMALab)" and needs a restart.
 - **Disable searching and relinking for images when they are not found at startup**: see [Troubleshooting](Troubleshooting).
 - **Update trials when saving if they require recomputation**.
 - **Autosave a recovery copy of a changed dataset every** *N* **minutes (0: off)**: new in RustXMALab, 5 minutes at first. See [Troubleshooting](Troubleshooting).
+- **Keep up to** *N* **GB of video frames in memory** (1 to 256): new in RustXMALab, 4 GB at first. Frames you have seen are kept in memory (not on disk), so going back to them is immediate; beyond this amount the longest unseen are dropped. Memory is used only as frames are visited. Lower it on a computer with 8 GB of memory or less; raise it for long or high-resolution trials if your computer has the memory. A larger value takes effect at once, a smaller one when you close Settings. If a trial's images need more than this, the Console (View › Output) says so and gives the amount; the frames that do not fit are read from disk when they are shown.
+- **Read the trial's frames (start to end frame) into memory in the background** (on at first): new in RustXMALab. While you look at a trial, its frames from the start frame to the end frame are read into that memory, beginning at the frame shown, so scrubbing is smooth from the first pass. Anything you ask for comes first. It stops when the memory above is full, without dropping frames you have seen, and pauses while tracking or another job runs. Choosing another trial lets go of the previous trial's frames to make room. Switch it off if reading the frames slows your computer, for example from a network drive.
 
 ## Calibration
 

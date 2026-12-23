@@ -9,7 +9,7 @@ It is in the same download as `rustxmalab`. Run it in a terminal (Terminal on ma
     xma --help
     xma track --help
 
-The second form works for every command and lists every option; this page shows only the main ones. In `xma`, frames, markers, cameras and trials are numbered from 1, as in the window.
+The second form works for every command and lists every option; this page shows only the main ones. In the options of `xma`, frames, markers, cameras and trials are numbered from 1, as in the window. In the scripts of `edit` and `calibrate` they are numbered from 0.
 
 ## Commands
 
@@ -25,7 +25,7 @@ The second form works for every command and lists every option; this page shows 
 
     xma export project.xma --out exports points3d --cutoff 25
 
-**`edit`**: apply a list of edits, written in a text file one per line, to a project; each is applied as one step of the window would be. `xma edit --help` gives an example; the full format is in the section "Edit scripts" of the repository's `oracle/FORMAT.md`.
+**`edit`**: apply a list of edits, written in a text file one per line, to a project; each is applied as one step of the window would be. `xma edit --script-help` prints the format and every operation. Scripts number from 0: `marker=3` is marker 4.
 
     xma edit project.xma --script edits.txt -o project_edited.xma
 
@@ -37,7 +37,7 @@ The second form works for every command and lists every option; this page shows 
 
     xma track project.xma --start 1 --kind multi -o project_tracked.xma --multi split_touching=0,stat_links=0,distance_placement=0
 
-**`calibrate`**: build and calibrate a project from raw files with a script: create the dataset from the grid and calibration images and the cube's files, compute the undistortion, click the reference points, calibrate, add trials and save. `xma calibrate --help` lists the script's operations (the full format is in the same `oracle/FORMAT.md`, "Calibration runs"). The **optimize camera setup** step and the MayaCam files are not available here yet.
+**`calibrate`**: build and calibrate a project from raw files with a script: create the dataset from the grid and calibration images and the cube's files, compute the undistortion, click the reference points, calibrate, add trials and save. `xma calibrate --help` lists the script's operations. Scripts number from 0. `ExportMayaCams2 dir=mayacams` writes the MayaCams 2.0 files into that folder within the one given with `--out-dir`.
 
     xma calibrate --script calibrate.txt -o calibrated.xma
 
@@ -65,4 +65,4 @@ The settings that change results (triangulation method, rigid-body options and s
 
 ## Exit status
 
-`xma` ends with 0 when it succeeded, 1 on an error, 2 when the command line was wrong, and 3 when `parity` found a difference, so a script can test whether each step worked.
+`xma` ends with 0 when it succeeded, 1 on an error, 2 when the command line was wrong, and 3 when `parity` found a difference, so a script can test whether each step worked. `edit` and `calibrate` also end with 1 when an operation of the script was not applied, `export trial-images` and `all-trials` when an image or file was not written, and every command that saves a project when a file of it could not be stored; the rest is saved all the same. With `--xmalab3-compat` a refused operation, a skipped image or a file that a save could not store gives 0.
